@@ -1515,7 +1515,7 @@ async function downloadSubmittedTranslationExcel(versionId) {
   const sentTime = formatSavedTime(sub.serverTimestamp || sub.submittedAt) || '—';
   const senderDisplayName = getSubmissionDisplayName(sub);
   const metaRows = [
-    ['BẢN DỊCH NGƯỢC ĐÃ GỬI BACK-PAQ-10', ''],
+    ['BẢN DỊCH NGƯỢC ĐÃ GỬI', ''],
     ['Người dịch', `${senderDisplayName}${sub.submittedByEmail ? ` (${sub.submittedByEmail})` : ''}`],
     ['Thời gian gửi', sentTime],
     ['Tiến độ hoàn thành', `${completedCount}/${totalCount} mục`]
