@@ -499,12 +499,12 @@ async function resolveBackUserProfile(user) {
     return;
   }
 
-  if (matched.authUid !== user.uid) {
-    matched.authUid = user.uid;
-    try {
-      await setDoc(getAccountDoc(matched.id), { authUid: user.uid }, { merge: true });
-    } catch (_) {}
-  }
+  const nowIso = new Date().toISOString();
+  matched.authUid = user.uid;
+  matched.lastAccessAt = nowIso;
+  try {
+    await setDoc(getAccountDoc(matched.id), { authUid: user.uid, lastAccessAt: nowIso }, { merge: true });
+  } catch (_) {}
 
   state.currentUser = matched;
   state.filterGroup = 'ALL';
@@ -557,7 +557,8 @@ async function handleProfileSetupSubmit(e) {
     degree: degreeVal,
     specialty: specialtyVal,
     org: orgVal,
-    profileCompleted: true
+    profileCompleted: true,
+    lastAccessAt: new Date().toISOString()
   };
 
   try {
